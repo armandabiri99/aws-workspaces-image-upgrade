@@ -75,7 +75,7 @@ Before deploying the template, make sure you have:
 ### Using AWS Console
 
 1. Download the template file:\
-   [`workspaces-upgrade-fixed.yaml`](./workspaces-upgrade-fixed.yaml)
+   [`workspaces_bundle_upgrade.yaml`](./workspaces_bundle_upgrade.yaml)
 2. In **CloudFormation**, click **Create Stack → With new resources**.
 3. Upload the file, fill parameters (`BundleId`, `ImageId`, `TagKey`, `TagValue`, etc.)
 4. Confirm and **Create stack**.
@@ -85,7 +85,7 @@ Before deploying the template, make sure you have:
 ```bash
 aws cloudformation create-stack \
   --stack-name WorkSpacesUpgrade \
-  --template-body file://workspaces-upgrade-fixed.yaml \
+  --template-body file://workspaces_bundle_upgrade.yaml \
   --capabilities CAPABILITY_IAM CAPABILITY_NAMED_IAM \
   --parameters \
     ParameterKey=TargetTagKey,ParameterValue=Env \
@@ -227,7 +227,7 @@ Contributions are **welcome and encouraged!**
    ```
 3. Make changes and validate:
    ```bash
-   cfn-lint workspaces-upgrade-fixed.yaml
+   cfn-lint workspaces_bundle_upgrade.yaml
    ```
 4. Submit a Pull Request.
 
